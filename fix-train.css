@@ -1,0 +1,17 @@
+/* Puzzles and lessons: room for every word */
+.tz-back{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}.tz-note h3 small{font-weight:500;margin-left:6px}
+@media(max-width:620px){
+#app[data-s=puzzles]{--bw:min(100vw,calc(100dvh - var(--sat) - var(--sab) - 324px))}
+.tz-note{gap:3px}.tz-note p{font-size:15.500px;line-height:1.32}.tz-ln{font-size:14.500px!important}.tz-note>small{line-height:1.3}
+/* Short messages sit over the tab bar here, not over the pieces or the way back */
+#app[data-s=puzzles]~#toasts,#app[data-s=learn]:not(.browse)~#toasts{top:auto;bottom:calc(8px + var(--sab,0px))}
+}
+/* A finished lesson: stars, praise and both buttons at once */
+@media(max-width:620px){.coach:has(.ldone){grid-template-columns:minmax(0,1fr);padding:8px 12px 10px}.coach:has(.ldone)>svg,#lstep:has(~.coach .ldone){display:none}.ldone{padding:4px 0}.ldone .lstars svg{width:32px;height:32px}}
+.coach .row>button{flex:1 1 auto;min-width:0;max-width:100%;overflow-wrap:anywhere}.coach:has(.go)~#lctl{display:none}
+/* Phone on its side: a narrow panel, with messages in its empty lower corner */
+@media(max-height:520px) and (pointer:coarse) and (min-width:621px){
+.tz-top{gap:4px}.tz-top h2{font-size:17px}.tz-top .tz-b{margin-left:-10px}#tzP{gap:4px}.tz-p{padding:4px 8px;font-size:15px}.tz-top .tz-t{font-size:20px;min-width:50px}.tz-note{min-height:96px}.tz-note p{font-size:15.500px}
+#app[data-s=puzzles]:not(.browse)~#toasts,#app[data-s=learn]:not(.browse)~#toasts{top:auto;bottom:calc(10px + var(--sab,0px));left:auto;right:calc(8px + var(--sar,0px));transform:none;width:min(290px,40vw)}}
+.ldone+.row{flex-wrap:nowrap;align-items:stretch}.ldone+.row>button{padding-inline:10px}.ldone+.row>button:not(.go){flex:0 0 auto}.ldone+.row>.go{flex:1 1 0}
+:root[data-theme=dark] .tz-m .tz-i{color:#ff7da3}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tz-m .tz-i{color:#ff7da3}}

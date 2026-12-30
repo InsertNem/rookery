@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Rookery chess club</title>
+<meta name="description" content="A chess app for playing computer opponents, solving puzzles, taking lessons and reviewing games. Over thirty illustrated birds to play, from beginner to master strength, a coach who explains moves, tactics puzzles with a timed rush, opening and endgame practice, an analysis board, statistics, and changeable pieces, boards and backgrounds. Also known as: chess trainer, chess vs computer, chess bots.">
+<link rel="stylesheet" href="vendor/gabarito.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="rewards.css"><link rel="stylesheet" href="learn.css"><link rel="stylesheet" href="trainer.css"><link rel="stylesheet" href="fix-shell.css"><link rel="stylesheet" href="fix-train.css"><link rel="stylesheet" href="fix-play.css"><script async src="vendor/gsap-3.12.5-gsap.min.js"></script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#3a1c42"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rookery"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
+<div id="scene" aria-hidden="true"></div><canvas id="sky" aria-hidden="true"></canvas>
+<div id="app"><nav id="nav" aria-label="Main"></nav>
+<main id="stage"><section id="table" aria-label="Board">
+<div class="who" id="foe"></div>
+<div class="case"><div id="bar" role="img" aria-label="Evaluation"><i></i></div><div id="wrap"><div id="board" role="group" aria-label="Chess board"></div><svg id="arrow" viewBox="0 0 80 80" aria-hidden="true"></svg><div id="promo" hidden></div><div id="over" hidden></div></div></div>
+<div class="who" id="you"></div><div id="confirm" hidden></div></section>
+<section id="dock" aria-label="Game controls"></section><div id="veil"></div>
+<aside id="panel" aria-live="off"></aside></main>
+<main id="page" hidden></main></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gw" x1="0" x2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cdbfb4"/></linearGradient><linearGradient id="gb" x1="0" x2="1"><stop stop-color="#7a5a86"/><stop offset="1" stop-color="#1e0f26"/></linearGradient></defs></svg>
+<script src="engine.js"></script><script src="bots.js"></script><script src="data.js"></script><script src="lessons.js"></script><script src="puzzles.js"></script><script src="art.js"></script><script src="fx.js"></script><script src="rewards.js"></script><script src="state.js"></script><script src="engines.js"></script><script src="board.js"></script><script src="coach.js"></script><script src="timeline.js"></script><script src="play.js"></script><script src="review.js"></script><script src="trainer.js"></script><script src="learn.js"></script><script src="ask.js"></script><script src="look.js"></script><script src="home.js"></script><script src="pwa.js"></script><script src="main.js"></script>
+</body></html>

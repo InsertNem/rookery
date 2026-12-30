@@ -1,0 +1,10 @@
+/* Written by build.mjs: VERSION and FILES change with every build. */
+const VERSION = '228aeebae704', FILES = ["art.js","ask.js","board.js","bots.js","coach.js","data.js","engine.js","engines.js","fix-play.css","fix-shell.css","fix-train.css","fx.js","home.js","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","index.html","learn.css","learn.js","lessons.js","look.js","main.js","manifest.webmanifest","play.js","puzzles-0400.json","puzzles-0600.json","puzzles-0800.json","puzzles-1000.json","puzzles-1200.json","puzzles-1400.json","puzzles-1600.json","puzzles-1800.json","puzzles-2000.json","puzzles-2200.json","puzzles-2400.json","puzzles-2600.json","puzzles.js","pwa.js","review.js","rewards.css","rewards.js","state.js","stockfish-19-lite-single.js","stockfish-19-lite-single.wasm","style.css","timeline.js","trainer.css","trainer.js","vendor/gabarito-latin-ext-wght-normal.woff2","vendor/gabarito-latin-wght-normal.woff2","vendor/gabarito.css","vendor/gsap-3.12.5-gsap.min.js","vendor/three-0.160.1-three.min.js"], NAME = 'rookery-' + VERSION;
+self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => Promise.all(FILES.map(async f => { const r = await fetch(new Request(f, { cache: 'reload' })); if (!r.ok) throw Error(f); await c.put(f, r); })))));
+self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('rookery-') && k !== NAME) await caches.delete(k); await clients.claim(); })()));
+self.addEventListener('message', e => { if (e.data === 'update') self.skipWaiting(); });
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url); if (!['GET', 'HEAD'].includes(e.request.method) || !u.href.startsWith(registration.scope)) return;
+  const f = e.request.mode === 'navigate' ? 'index.html' : u.pathname.slice(new URL(registration.scope).pathname.length); 
+  e.respondWith(caches.open(NAME).then(c => c.match(new URL(f, registration.scope).href)).then(r => r ? e.request.method === 'HEAD' ? new Response(null, { headers: r.headers }) : r : fetch(e.request)));
+});

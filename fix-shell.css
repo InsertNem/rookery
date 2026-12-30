@@ -1,0 +1,17 @@
+/* Fixes for Home, Club, Stats, Style and the sheets, checked in Safari's engine */
+:root{--teal:light-dark(#16685f,#5fd0c2)}
+.items [data-a=game] span b{display:inline}
+.co{color:var(--col,var(--frame))}#board .d .co{color:var(--cod,#fff)}
+label.t input[type=color]{width:52px;height:36px;padding:2px;border:2px solid var(--line);border-radius:10px;background:var(--panel)}
+.filebtn{display:grid;place-items:center;position:relative;min-height:48px;border-radius:12px;background:var(--in);font-weight:500;cursor:pointer;padding:8px 14px}.filebtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.filebtn:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+@media(max-width:620px){
+/* The preview board steps back so the choices have room */
+#app[data-s=style]{--bw:min(62vw,calc(100dvh - var(--sat) - var(--sab) - 400px),300px)}#app[data-s=style] .case{padding-top:8px}
+.homey .trophy{height:142px;margin-top:-16px}
+}
+.s-flat.w{--s:#8f7186}.s-flat.b{--s:#c9a3c4}
+dialog.pwa input[type=file]::file-selector-button{font:inherit;font-weight:500;color:inherit;border:0;border-radius:12px;min-height:44px;padding:8px 14px;margin-right:10px;background:var(--in)}
+.rw-road li i{aspect-ratio:auto;height:auto}.rw-road svg{height:auto;aspect-ratio:1}
+@media(min-width:621px){.rw-album{grid-template-columns:repeat(auto-fill,minmax(114px,1fr))}}
+@media(min-width:621px) and (max-width:900px) and (min-height:521px){#app[data-s=style] #table{max-width:min(440px,calc(100dvh - 640px))}}
+.rw-road li{opacity:1}.rw-road li:not(.past):not(.now) i{opacity:.5}

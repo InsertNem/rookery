@@ -1,0 +1,26 @@
+/* Play, review and reward screens: found and fixed in Safari */
+#over{padding-top:24px}#over h2{padding:0 34px;overflow-wrap:anywhere}#over:has(.stars) h2{padding:0}
+.rcard ul{min-height:0;align-content:start;grid-auto-rows:max-content}.rcard ul:only-of-type{padding:0 1px 1px}
+#impm:empty{display:none}
+@media(max-width:620px),(max-height:520px) and (pointer:coarse){
+.who:has(.say) .took{display:none}.say{font-size:13px;line-height:1.18;-webkit-line-clamp:3}
+.acts.end:not(:has(.go)){grid-template-columns:1fr 1fr 48px}
+body:has(#app.live) #toasts{top:calc(var(--sat) + 58px)}
+.strip.all .coach{min-height:142px;max-height:60dvh;overflow-y:auto;align-content:center}.strip.all .coach button{display:block;margin-top:8px}
+/* Reviewing: what the coach says comes first, engine lines after */
+.step #panel>h2{display:none}.step #panel>.coach{order:-2;min-height:72px}.step #panel>.verdict{order:-1}
+#panel:has(#ask)>*:not(#ask){display:none}
+}
+@media(max-width:620px){#app.step:has(#ask){--bw:min(100vw,calc(100dvh - var(--sat) - var(--sab) - 400px))}}
+.strip.all .coach button{background:var(--in)}
+@media(max-width:620px),(max-height:520px) and (pointer:coarse){#confirm button:not(.go){background:#ffffff1f;color:#fbe6d8}}
+/* On its side: rewards in two columns, toasts over the board, short button row */
+@media(max-height:520px) and (pointer:coarse){
+.rcard:has(ul){display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);width:min(100%,640px);align-content:center;gap:6px 18px;padding:18px 20px 20px}.rcard:has(ul)>*{grid-column:1}.rcard:has(ul)>ul{grid-column:2;grid-row:1/9;align-self:center;max-height:calc(100dvh - 90px);margin:0}
+.rcard .ricon{width:68px;height:68px}.rcard .ricon svg,.rcard .ricon.k-rank svg{width:42px;height:42px}.rcard h2{font-size:21px}
+body:has(#app.live) #toasts{top:auto;bottom:14px;left:calc(var(--sal) + 28vw);width:max-content;max-width:52vw}
+.acts.end{gap:6px;padding-inline:6px}.acts.end button{font-size:14px;padding-inline:2px;white-space:nowrap}
+.who:has(.say):has(.clock) .perch{display:none}
+}
+.perch>svg{width:100%;height:100%}.who:has(.say) .took{display:none}
+.eng{background:var(--in);border-radius:12px;padding:0 12px}.eng summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:700;cursor:pointer;list-style:none}.eng summary::-webkit-details-marker{display:none}.eng summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}.eng[open] summary::after{transform:rotate(-135deg)}.eng .lines{min-height:0;padding-bottom:10px}.eng .lines button{background:var(--panel)}
